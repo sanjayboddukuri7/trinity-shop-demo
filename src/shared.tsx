@@ -6,7 +6,7 @@ import type { Shop, Theme } from './shops';
 export const TRINITY_URL = 'https://trinity-tech.vercel.app';
 export const START_PROJECT_URL = `${TRINITY_URL}/project?category=${encodeURIComponent('Shop / Local Store Website')}`;
 export const trinityWhatsapp = (about: string) =>
-  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Trinity Shop (Prototype) and would like a website for my shop.`)}`;
+  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Shop (Prototype) and would like a website for my shop.`)}`;
 
 /* ---------- routing: "#/boutique/p/kurta-set-red" -> ["boutique", "p", "kurta-set-red"] ---------- */
 

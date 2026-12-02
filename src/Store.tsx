@@ -168,7 +168,7 @@ export function StorePage({ shop, category, wishlistOnly = false }: { shop: Shop
   const [q, setQ] = useState('');
   const [sort, setSort] = useState('popular');
   useEffect(() => { setCat(category && shop.categories.includes(category) ? category : 'All'); }, [category, shop]);
-  useEffect(() => { document.title = `${shop.name} · Trinity Shop (Prototype)`; }, [shop]);
+  useEffect(() => { document.title = `${shop.name} · Shop (Prototype)`; }, [shop]);
   useEffect(() => { if (category || wishlistOnly) setTimeout(() => scrollToId('products'), 60); }, [category, wishlistOnly]);
 
   const toggleWish = shop.extra === 'variants' ? (id: string) => setWish(wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id]) : undefined;

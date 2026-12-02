@@ -1,4 +1,4 @@
-# Trinity Shop (Prototype)
+# Shop (Prototype)
 
 A prototype by [Trinity Tech](https://trinity-tech.vercel.app) that explains **what a shop / local store website is** and shows **4 sample shops**.
 
