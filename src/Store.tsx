@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  ArrowLeft, ArrowRight, CalendarCheck, Check, ChevronRight, Clock, GitCompareArrows, Heart, MapPin, MessageCircle, Phone, Plus, Ruler, Search, ShoppingBag, Star, Store as StoreIcon, X,
+  ArrowLeft, CalendarCheck, Check, ChevronRight, Clock, GitCompareArrows, Heart, MapPin, MessageCircle, Phone, Plus, Ruler, Search, ShoppingBag, Star, Store as StoreIcon, X,
 } from 'lucide-react';
 import { SHOPS, creditUrl, inr, lowestPrice, type Product, type Shop } from './shops';
 import { CartDrawer, QtyStepper, useCart, type CartApi } from './Cart';
 import { ProductImage } from './ProductImage';
+import { ShopHero } from './Heroes';
 import { PrototypeBar, Reveal, START_PROJECT_URL, TrinityCredit, scrollToId, useStored, useTheme } from './shared';
 
 const neighbours = (s: Shop) => {
@@ -194,35 +195,7 @@ export function StorePage({ shop, category, wishlistOnly = false }: { shop: Shop
     <Frame shop={shop} cart={cart} wish={toggleWish ? wish : undefined}>
       {() => (
         <main>
-          {/* hero */}
-          {shop.hero.photo ? (
-            <section className="relative min-h-[480px] sm:min-h-[540px] flex items-end overflow-hidden">
-              <img src={`https://images.unsplash.com/photo-${shop.hero.photo.id}?auto=format&fit=crop&w=1800&q=75`} alt="" className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
-              <div className="wrap relative pb-14 sm:pb-20 pt-24 text-white">
-                <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="font-display text-[44px] sm:text-[68px] leading-[1.03] font-bold max-w-3xl">{shop.hero.title}</motion.h1>
-                <p className="mt-5 text-lg text-white/85 max-w-xl">{shop.hero.text}</p>
-                <button onClick={heroCta} className="btn-accent h-12 px-6 mt-8">{shop.hero.cta} <ArrowRight className="w-4 h-4" /></button>
-              </div>
-            </section>
-          ) : (
-            <section className="relative overflow-hidden bg-soft">
-              <div className="wrap py-14 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
-                <div>
-                  <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="font-display text-[42px] sm:text-[62px] leading-[1.03] font-bold">{shop.hero.title}</motion.h1>
-                  <p className="mt-5 text-lg text-muted max-w-xl">{shop.hero.text}</p>
-                  <button onClick={heroCta} className="btn-accent h-12 px-6 mt-8">{shop.hero.cta} <ArrowRight className="w-4 h-4" /></button>
-                </div>
-                <div className="grid grid-cols-3 gap-3" aria-hidden>
-                  {shop.products.filter(p => p.category === 'Phones').slice(0, 3).map((p, i) => (
-                    <motion.div key={p.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: i === 1 ? -20 : 0 }} transition={{ delay: 0.15 * i }}>
-                      <ProductImage p={p} className="aspect-[3/4] rounded-3xl border border-line" />
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </section>
-          )}
+          <ShopHero shop={shop} onCta={heroCta} onSearch={v => { setQ(v); setCat('All'); scrollToId('products'); }} />
 
           {/* perks */}
           <section className="border-b border-line">

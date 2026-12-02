@@ -41,3 +41,5 @@
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
 @keyframes blink { 50% { opacity: 0; } }
 .caret { animation: blink 1s step-end infinite; }
+
+html, body { overflow-x: clip; }
