@@ -7,6 +7,7 @@ import { SHOPS, creditUrl, inr, lowestPrice, type Product, type Shop } from './s
 import { CartDrawer, QtyStepper, useCart, type CartApi } from './Cart';
 import { ProductImage } from './ProductImage';
 import { ShopHero } from './Heroes';
+import { QuoteWall } from './trinity/deep';
 import { PrototypeBar, Reveal, START_PROJECT_URL, TrinityCredit, scrollToId, useStored, useTheme } from './shared';
 
 const neighbours = (s: Shop) => {
@@ -120,9 +121,9 @@ function ProductCard({ shop, p, cart, wish, toggleWish, compare, toggleCompare }
   const loved = wish?.includes(p.id);
 
   return (
-    <div className="group relative h-full rounded-3xl border border-line bg-card overflow-hidden flex flex-col">
-      <a href={`#/${shop.slug}/p/${p.id}`} className="block">
-        <ProductImage p={p} w={500} className={`${quick ? 'aspect-square' : shop.extra === 'variants' ? 'aspect-[4/5]' : 'aspect-square'} group-hover:opacity-95`} />
+    <div className="group relative h-full rounded-3xl border border-line bg-card overflow-hidden flex flex-col transition-transform duration-500 hover:-translate-y-1.5">
+      <a href={`#/${shop.slug}/p/${p.id}`} className="block overflow-hidden">
+        <ProductImage p={p} w={500} className={`${quick ? 'aspect-square' : shop.extra === 'variants' ? 'aspect-[4/5]' : 'aspect-square'} transition-transform duration-700 ease-out group-hover:scale-[1.06]`} />
       </a>
       {p.tag && <span className="absolute left-3 top-3 rounded-full bg-accent text-on-accent px-2.5 py-1 text-[11px] font-bold">{p.tag}</span>}
       {toggleWish && (
@@ -268,24 +269,18 @@ export function StorePage({ shop, category, wishlistOnly = false }: { shop: Shop
 
           {/* reviews */}
           <section className="wrap pt-20">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold">Happy customers</h2>
-            <div className="mt-6 grid md:grid-cols-3 gap-4">
-              {shop.reviews.map(r => (
-                <Reveal key={r.name}>
-                  <figure className="h-full rounded-3xl bg-card border border-line p-6">
-                    <div className="flex gap-0.5 text-amber-500" role="img" aria-label={`${r.stars} out of 5 stars`}>{Array.from({ length: 5 }, (_, k) => <Star key={k} className={`w-4 h-4 ${k < r.stars ? 'fill-current' : 'opacity-30'}`} />)}</div>
-                    <blockquote className="mt-3">“{r.text}”</blockquote>
-                    <figcaption className="mt-3 text-sm font-semibold">{r.name}</figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal className="mb-8">
+              <div className="eyebrow">Reviews</div>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold">Happy customers</h2>
+            </Reveal>
+            <QuoteWall items={shop.reviews.map(r => ({ text: r.text, name: r.name, role: `${r.stars} out of 5 · verified buyer (sample)` }))} />
           </section>
 
           {/* visit */}
           <section className="wrap pt-20">
-            <div className="rounded-[32px] bg-soft p-6 sm:p-10 grid md:grid-cols-2 gap-6 items-center">
-              <div>
+            <div className="relative overflow-hidden rounded-[32px] border border-line bg-[linear-gradient(135deg,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_60%)] p-6 sm:p-10 grid md:grid-cols-2 gap-6 items-center">
+              <StoreIcon className="pointer-events-none absolute -right-6 -bottom-8 w-56 h-56 text-accent opacity-[0.07]" aria-hidden />
+              <div className="relative">
                 <div className="eyebrow">Visit the store</div>
                 <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold">{shop.store.area}, {shop.store.city}</h2>
                 <div className="mt-4 space-y-2 text-[15px]">
@@ -293,7 +288,7 @@ export function StorePage({ shop, category, wishlistOnly = false }: { shop: Shop
                   <div className="flex gap-2"><Phone className="w-4 h-4 mt-1 text-accent" />{shop.store.phone} <span className="text-muted">(sample)</span></div>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-3 md:justify-end">
+              <div className="relative flex flex-wrap gap-3 md:justify-end">
                 <a href={`https://www.google.com/maps/search/${encodeURIComponent(`${shop.store.area}, ${shop.store.city}`)}`} target="_blank" rel="noreferrer" className="btn-accent h-12 px-6"><MapPin className="w-4 h-4" /> Get directions</a>
               </div>
             </div>
