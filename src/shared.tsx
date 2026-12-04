@@ -83,7 +83,7 @@ export function PrototypeBar({ shop, index, total, prev, next }: { shop: Shop; i
   return (
     <div role="note" className="no-print bg-gradient-to-r from-[#b8741a] via-[#e8a33d] to-[#f6d28a] text-[#1b1407] text-[12.5px] relative z-50">
       <div className="wrap py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
-        <a href="#/" className="inline-flex items-center gap-1.5 font-semibold hover:underline underline-offset-2">
+        <a href="#/all" className="inline-flex items-center gap-1.5 font-semibold hover:underline underline-offset-2">
           <LayoutGrid className="w-3.5 h-3.5" /> All shop models
         </a>
         <span className="flex items-center gap-2">
